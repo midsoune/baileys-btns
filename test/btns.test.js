@@ -10,7 +10,7 @@ test('quick reply -> mixed v9', () => {
     assert.equal(JSON.parse(b.message.interactiveMessage.nativeFlowMessage.buttons[0].buttonParamsJson).id, 'yes')
 })
 
-test('cta_url+copy -> mixed v9 (phone renders)', () => {
+test('cta_url+copy -> mixed v9', () => {
     const b = build.interactive({ body: 'hi', buttons: [btn.url('Open', 'https://example.com'), btn.copy('Copy','CODE1')] })
     assert.deepEqual(b.additionalNodes[0].content[0].content[0].attrs, { v: '9', name: 'mixed' })
 })
@@ -34,6 +34,16 @@ test('parseResponse + send via relayMessage', async () => {
         { type: 'native_flow', name: 'quick_reply', params: { id: 'yes' }, id: 'yes', text: 'Yes' })
     let sent
     const buttons = createButtons({ relayMessage: async (jid, msg, opts) => { sent = { jid, msg, opts } } })
-    await buttons.send('123@s.whatsapp.net', { body: 'hi', buttons: [btn.copy('Copy', 'CODE1')] })
+    await buttons.send('123@s.whatsapp.net', { body: 'hi', autoHeader: false, buttons: [btn.copy('Copy', 'CODE1')] })
     assert.equal(sent.opts.additionalNodes[0].tag, 'biz')
+    // cta_copy without media header is web-only: auto document header via prepareMedia
+    const withPrep = createButtons(
+        { relayMessage: async (jid, msg, opts) => { sent = { jid, msg, opts } } },
+        { prepareMedia: async media => ({ documentMessage: { fileName: media.fileName, mimetype: media.mimetype } }) })
+    await withPrep.send('123@s.whatsapp.net', { body: 'hi', buttons: [btn.url('Open', 'https://example.com'), btn.copy('Copy', 'CODE1')] })
+    assert.equal(sent.msg.interactiveMessage.header.documentMessage.fileName, 'CODE1.pdf')
+    assert.equal(sent.msg.interactiveMessage.header.hasMediaAttachment, true)
+    await assert.rejects(
+        buttons.send('123@s.whatsapp.net', { body: 'hi', buttons: [btn.copy('Copy', 'CODE1')] }),
+        /media header/)
 })

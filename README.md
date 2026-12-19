@@ -87,6 +87,11 @@ render on phone or web.
 
 Pass a prebuilt `header: { title, subtitle, imageMessage }`, or give
 `createButtons(sock, { prepareMedia })` and use `header: { image: { url } }`.
+
+> **cta_copy needs a media header to render on phone** (without one it is
+> web-only, live-tested). If you pass `prepareMedia`, an empty document
+> header is added automatically when a copy button has no media header;
+> pass `autoHeader: false` to send without one anyway.
 `buttons.sendCarousel(jid, { cards: [{ header, body, buttons }] })` for cards.
 Pure builders (`build.interactive/list/replyButtons/carousel`) return
 `{ message, additionalNodes }` if you want to relay yourself.
