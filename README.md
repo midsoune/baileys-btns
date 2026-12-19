@@ -3,7 +3,7 @@
 Interactive buttons, lists and carousels for Baileys (mbaileys or الأصلي).
 Readable code, zero dependencies — no obfuscation, no eval, nothing phones home.
 It only needs a socket with `relayMessage`; it builds the proto content plus the
-`<biz>` node WhatsApp requires (`mixed` flow = `v="9"`, named flows = `v="2"`).
+`<biz>` node WhatsApp requires (`mixed` flow = `v="9"` for reply/CTA/list buttons; only special flows like `mpm`/`cta_catalog` use named `v="2"`).
 
 ## Install
 
@@ -94,3 +94,5 @@ Pure builders (`build.interactive/list/replyButtons/carousel`) return
 ## License
 
 MIT
+
+> Note: `single_select` (btn.list) renders on phone only, not WhatsApp Web/PC. Use `sendList` (listMessage) when it must show on PC too.

@@ -10,9 +10,9 @@ test('quick reply -> mixed v9', () => {
     assert.equal(JSON.parse(b.message.interactiveMessage.nativeFlowMessage.buttons[0].buttonParamsJson).id, 'yes')
 })
 
-test('cta_url only -> named flow v2', () => {
-    const b = build.interactive({ body: 'hi', buttons: [btn.url('Open', 'https://example.com')] })
-    assert.deepEqual(b.additionalNodes[0].content[0].content[0].attrs, { v: '2', name: 'cta_url' })
+test('cta_url+copy -> mixed v9 (phone renders)', () => {
+    const b = build.interactive({ body: 'hi', buttons: [btn.url('Open', 'https://example.com'), btn.copy('Copy','CODE1')] })
+    assert.deepEqual(b.additionalNodes[0].content[0].content[0].attrs, { v: '9', name: 'mixed' })
 })
 
 test('grouping rule enforced', () => {
