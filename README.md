@@ -29,7 +29,12 @@ await buttons.send(jid, {
 **مثال: روابط ونسخ واتصال (CTA، حتى 3)**
 
 ```js
-await buttons.send(jid, {
+const { prepareWAMessageMedia } = require('mbaileys') // or @whiskeysockets/baileys
+const mediaButtons = createButtons(sock, {
+    prepareMedia: media => prepareWAMessageMedia(media, { upload: sock.waUploadToServer })
+})
+
+await mediaButtons.send(jid, {
     body: 'Links',
     buttons: [
         btn.url('Open site', 'https://example.com'),

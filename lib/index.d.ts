@@ -6,7 +6,7 @@ export type ButtonInput = NativeFlowButton
 export interface Row { id: string; title: string; description?: string; header?: string }
 export interface Section { title?: string; highlightLabel?: string; rows: Row[] }
 export interface Header { title?: string; subtitle?: string; image?: any; video?: any; document?: any; mimetype?: string; fileName?: string; imageMessage?: any; videoMessage?: any; documentMessage?: any; locationMessage?: any; jpegThumbnail?: any }
-export interface InteractiveOptions { header?: Header; body?: string; footer?: string; buttons: ButtonInput[]; validate?: boolean; messageParams?: object; offer?: { text: string; url?: string; code?: string; expiration?: number }; bottomSheet?: { limit?: number; listTitle?: string; buttonTitle?: string } }
+export interface InteractiveOptions { header?: Header; body?: string; footer?: string; buttons: ButtonInput[]; validate?: boolean; messageParams?: object; offer?: { text: string; url?: string; code?: string; expiration?: number }; bottomSheet?: { limit?: number; listTitle?: string; buttonTitle?: string }; autoHeader?: boolean }
 export interface Built { message: any; additionalNodes: any[] }
 export declare const btn: {
     raw(name: string, params?: object | string): NativeFlowButton
@@ -27,7 +27,7 @@ export declare const build: {
     interactive(opts: InteractiveOptions): Built
     list(opts: { title?: string; body?: string; buttonText: string; footer?: string; sections: Section[] }): Built
     replyButtons(opts: { body?: string; footer?: string; header?: { title?: string }; buttons: { text: string; id: string }[] }): Built
-    carousel(opts: { cards: { header?: Header; body?: string; footer?: string; buttons: ButtonInput[] }[]; validate?: boolean }): Built
+    carousel(opts: { cards: { header?: Header; body?: string; footer?: string; buttons: ButtonInput[]; autoHeader?: boolean }[]; validate?: boolean; autoHeader?: boolean }): Built
 }
 export declare function bizNode(buttons: NativeFlowButton[]): any
 export declare function normalizeButton(b: ButtonInput): NativeFlowButton

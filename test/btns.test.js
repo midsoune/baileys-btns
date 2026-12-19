@@ -47,3 +47,14 @@ test('parseResponse + send via relayMessage', async () => {
         buttons.send('123@s.whatsapp.net', { body: 'hi', buttons: [btn.copy('Copy', 'CODE1')] }),
         /media header/)
 })
+
+test('carousel cta_copy gets media header', async () => {
+    let sent
+    const buttons = createButtons(
+        { relayMessage: async (jid, msg) => { sent = msg } },
+        { prepareMedia: async media => ({ documentMessage: { fileName: media.fileName, mimetype: media.mimetype } }) })
+    await buttons.sendCarousel('123@s.whatsapp.net', { cards: [{ body: 'b', buttons: [btn.copy('Copy', 'CARD1')] }] })
+    const card = sent.interactiveMessage.carouselMessage.cards[0]
+    assert.equal(card.header.documentMessage.fileName, 'CARD1.pdf')
+    assert.equal(card.header.hasMediaAttachment, true)
+})
