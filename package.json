@@ -1,0 +1,53 @@
+{
+  "description": "Interactive buttons, lists and carousels for Baileys \u2014 readable, zero-dependency",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js",
+      "types": "./lib/index.d.ts"
+    }
+  },
+  "keywords": [
+    "baileys",
+    "mbaileys",
+    "whatsapp",
+    "buttons",
+    "interactive",
+    "native-flow"
+  ],
+  "license": "MIT",
+  "main": "lib/index.js",
+  "name": "baileys-btns",
+  "peerDependencies": {
+    "@whiskeysockets/baileys": "*",
+    "mbaileys": "*"
+  },
+  "peerDependenciesMeta": {
+    "@whiskeysockets/baileys": {
+      "optional": true
+    },
+    "mbaileys": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "types": "lib/index.d.ts",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/midsoune/baileys-btns.git"
+  },
+  "homepage": "https://github.com/midsoune/baileys-btns#readme",
+  "bugs": {
+    "url": "https://github.com/midsoune/baileys-btns/issues"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ]
+}
